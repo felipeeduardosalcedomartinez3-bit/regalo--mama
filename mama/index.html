@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Superheroína</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #000;
+            font-family: 'Dancing Script', cursive;
+            color: #2c1e12;
+            overflow: hidden;
+        }
+
+        /* STICKERS DE LA LLUVIA */
+        .sticker {
+            position: fixed;
+            top: -50px;
+            z-index: 2000; /* Por encima de todo */
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* PORTADA */
+        #portada {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background: url('fondo_horizontal.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .header-rose { 
+            width: 220px; 
+            margin-bottom: 20px; 
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.6));
+        }
+
+        .envelope-wrapper {
+            width: 300px; height: 200px;
+            background: url('sobre.jpg') no-repeat center center;
+            background-size: contain;
+            cursor: pointer;
+        }
+
+        .instruccion-texto {
+            color: #d81b60; font-size: 1.8rem; margin-top: 15px;
+            font-weight: bold; text-shadow: 0 2px 5px white;
+        }
+
+        /* PERGAMINO FIJO */
+        #contenedor-principal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background: url('fondo_pergamino_horizontal.jpg') no-repeat center center;
+            background-size: cover;
+            z-index: 1;
+        }
+
+        /* SCROLL DEL CONTENIDO */
+        #scroll-content {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+            padding: 120px 0;
+            display: none;
+        }
+
+        .columna-segura {
+            width: 90%;
+            max-width: 480px; 
+            margin: 0 auto;
+        }
+
+        .text-body {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            text-align: justify;
+            white-space: pre-line;
+            margin-bottom: 250px;
+            text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.1);
+        }
+
+        .seccion-final {
+            text-align: center;
+            padding-bottom: 150px;
+        }
+
+        .frase-larga {
+            font-size: 2.2rem;
+            color: #b0003a;
+            margin-bottom: 50px;
+            font-weight: bold;
+            display: block;
+            line-height: 1.3;
+        }
+
+        .grid-fotos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .foto-card {
+            background: white;
+            padding: 8px 8px 25px 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 135px;
+        }
+
+        .foto-card img { width: 100%; display: block; }
+
+        .is-open #portada { transform: translateY(-100%); }
+    </style>
+</head>
+<body>
+
+    <div id="portada">
+        <img src="rosa.jpg" class="header-rose">
+        <div class="envelope-wrapper" onclick="abrirCarta()"></div>
+        <p class="instruccion-texto">Toca el sobre</p>
+    </div>
+
+    <div id="contenedor-principal"></div>
+
+    <div id="scroll-content">
+        <div class="columna-segura">
+            <p class="text-body">
+                Querida Mamá, te escribo estas palabras con la mente clara y el corazón puesto sobre la mesa. A veces el silencio parece la salida más fácil, pero hay verdades que merecen ser grabadas: eres, sin duda alguna, la fuerza que me mantiene de pie. Si hoy tengo la oportunidad de mirar hacia el futuro, es simplemente porque tú no te rendiste cuando el destino parecía habernos dado la espalda desde mi nacimiento. Te pusiste frente a la muerte para arrebatarle mi vida, y ese es un acto de valentía que ha definido cada uno de mis días, aunque no siempre haya sabido honrarlo como mereces.
+
+                Te he visto ser un roble en medio de tormentas que habrían derribado a cualquiera. Te vi levantarte con una dignidad admirable cuando la salud te puso a prueba a ti y a mi hermanita, y te vi ser el pilar de hierro cuando el entorno se volvía hostil y el miedo intentaba filtrarse por las paredes. No eres solo mi madre; eres el ejemplo más puro de lo que significa no quebrarse ante la adversidad. Me llena de un orgullo inmenso llevar tu sangre, y es ese mismo orgullo el que hoy me hace reconocer que no he estado a la altura de la mujer que me dio todo.
+
+                No estoy aquí para justificarme ni para buscar excusas en las circunstancias. Sé que me perdí. Tomé decisiones que no solo afectaron mi camino, sino que hirieron la confianza que con tanto esfuerzo depositaste en mí. Dejar la escuela no fue solo un descuido, fue fallarle a la brújula que tú misma me enseñaste a usar. Ver el peso de mis errores en tu mirada ha sido la lección más dura que me ha dado la vida, porque entiendo que tu mayor tesoro es vernos bien, y yo descuidé esa responsabilidad.
+
+                Pero hoy no te escribo desde la derrota, sino desde la convicción. Los papeles han cambiado porque yo he decidido cambiarlos. Ya no eres solo tú cargando con el peso del mundo sobre tus hombros; ahora me toca a mí ser tu apoyo y tu escudo. Voy a cuidar de mis hermanos con la misma entrega con la que tú lo haces, estaré presente en cada una de sus batallas de salud y me aseguraré de ser el hombre en quien puedas descansar cuando el cansancio te alcance. No te voy a soltar. Tu "pingo mayor" ha entendido finalmente que su lugar es estar a tu lado, construyendo y protegiendo lo que con tanto sacrificio has mantenido unido. Te amo con una fuerza que no cabe en estas líneas. Gracias por ser mi reina y mi guía.
+            </p>
+
+            <div class="seccion-final">
+                <span class="frase-larga">Te presento a tus 4 pingos y a tu pingo mayor, que a pesar de todo, siempre estaremos para ti</span>
+
+                <div class="grid-fotos">
+                    <div class="foto-card"><img src="foto1.jpg"></div>
+                    <div class="foto-card"><img src="foto2.jpg"></div>
+                    <div class="foto-card"><img src="foto3.jpg"></div>
+                    <div class="foto-card"><img src="foto4.jpg"></div>
+                    <div class="foto-card"><img src="foto5.jpg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function crearSticker() {
+            const stickers = ['❤️', '✨', '🌹', '💖', '💐']; 
+            const sticker = document.createElement('div');
+            sticker.classList.add('sticker');
+            sticker.innerText = stickers[Math.floor(Math.random() * stickers.length)];
+            sticker.style.left = Math.random() * 100 + "vw";
+            sticker.style.fontSize = (Math.random() * 20 + 20) + "px";
+            sticker.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            
+            document.body.appendChild(sticker);
+
+            setTimeout(() => {
+                sticker.remove();
+            }, 5000);
+        }
+
+        // LA LLUVIA INICIA DESDE QUE SE ABRE EL LINK
+        window.onload = function() {
+            setInterval(crearSticker, 300);
+        };
+
+        function abrirCarta() {
+            const audio = document.getElementById('musica');
+            audio.play().catch(e => console.log("Audio listo"));
+            
+            document.body.classList.add('is-open');
+            document.getElementById('contenedor-principal').style.display = 'block';
+            document.getElementById('scroll-content').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
